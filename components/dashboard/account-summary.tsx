@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Wallet } from "lucide-react";
+import { useMarketData } from "@/components/providers/market-data-provider";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -15,7 +18,8 @@ import { getAccountSummary } from "@/lib/mock/account";
 import { cn } from "@/lib/utils";
 
 export function AccountSummary() {
-  const account = getAccountSummary();
+  const { quotes } = useMarketData();
+  const account = getAccountSummary(quotes);
 
   return (
     <Card>

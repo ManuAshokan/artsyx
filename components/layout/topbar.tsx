@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { DemoModeIndicator } from "@/components/layout/demo-mode-indicator";
 import { getPageTitle } from "@/lib/constants";
 
 export function Topbar({
@@ -45,7 +45,7 @@ export function Topbar({
           </span>
           NSE · Market open
         </span>
-        <Badge variant="warning">Demo data</Badge>
+        <DemoModeIndicator compact />
         <div className="flex items-center gap-2 border-l border-border pl-2 sm:pl-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-500/15 text-[11px] font-semibold text-indigo-200 ring-1 ring-inset ring-indigo-400/25">
             AS

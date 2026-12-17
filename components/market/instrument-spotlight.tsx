@@ -1,18 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PriceChange } from "@/components/market/price-change";
 import { Sparkline } from "@/components/market/sparkline";
+import { useMarketData } from "@/components/providers/market-data-provider";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatPrice, formatVolume } from "@/lib/format";
-import { getChange, getInstrumentBySymbol, getSparkline } from "@/lib/mock/market";
 
 export function InstrumentSpotlight() {
-  const instrument = getInstrumentBySymbol("RELIANCE");
+  const { getQuote, getSparkline } = useMarketData();
+  const instrument = getQuote("RELIANCE");
   if (!instrument) return null;
 
-  const { change, changePercent, direction } = getChange(instrument);
+  const { change, changePercent, direction } = instrument;
   const stats = [
     { label: "Open", value: formatPrice(instrument.open) },
     { label: "High", value: formatPrice(instrument.high) },
@@ -27,8 +30,8 @@ export function InstrumentSpotlight() {
       <CardHeader>
         <div>
           <div className="flex items-center gap-2">
-            <CardTitle>RELIANCE</CardTitle>
-            <Badge variant="outline">NSE</Badge>
+            <CardTitle>{instrument.symbol}</CardTitle>
+            <Badge variant="outline">{instrument.exchange}</Badge>
           </div>
           <p className="mt-0.5 text-xs text-muted">{instrument.name}</p>
         </div>

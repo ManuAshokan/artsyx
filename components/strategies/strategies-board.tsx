@@ -26,7 +26,7 @@ import {
   formatSignedCurrency,
   formatTime,
 } from "@/lib/format";
-import { MOCK_NOW } from "@/lib/mock/market";
+import { MOCK_NOW } from "@/lib/market-data/mock-data";
 import {
   EXECUTION_LOGS,
   SIGNALS,

@@ -30,7 +30,8 @@ app/                        App Router routes (Server Components by default)
     page.tsx                /team        Team, roles, broker, settings
 
 components/
-  layout/                   AppShell, Sidebar, Topbar, DemoBanner
+  layout/                   AppShell, Sidebar, Topbar, DemoBanner, DemoModeIndicator
+  providers/                MarketDataProvider context + useMarketData hook
   ui/                       Small shadcn-style primitives (Card, Badge, Button,
                             Input, Select, Table, Progress, Skeleton, Segmented,
                             PageHeader, EmptyState)
@@ -47,14 +48,21 @@ lib/
   format.ts                 INR currency/number, IST date/time formatters
   status.ts                 Badge variants/labels for order/signal/strategy status
   utils.ts                  `cn()` helper (clsx + tailwind-merge)
+  config/
+    trading-mode.ts         Demo/live environment switch, tick interval, labels
+  market-data/
+    mock-data.ts            Instruments, quotes, timeframes, deterministic OHLCV
+    mock-stream.ts          Local simulated tick stream (random walk per symbol)
+    market-provider.ts      MarketDataProvider contract implementation + factory
   mock/
-    market.ts               Instruments, timeframes, deterministic candle generator
+    market.ts               Backward-compatible re-export of mock-data.ts
     account.ts              Paper account, positions, orders, trades, derived totals
     strategies.ts           Strategy configs, signals, execution logs
     team.ts                 Team members, permission matrix, live readiness checks
 
 types/
   trading.ts                Shared domain types (Candle, Instrument, Order, ...)
+  market.ts                 MarketQuote, MarketSnapshot, MarketDataProvider contract
 
 docs/
   project-structure.md      This document
@@ -69,13 +77,25 @@ public/
 - **Server Components by default.** Add `"use client"` only to components that need
   state, event handlers or browser hooks (sidebar/topbar, chart workspace, filters,
   order ticket, team tabs, `error.tsx`).
-- **Data flow.** Pages are Server Components that import mock data and pass plain
-  serializable props to client components. Mock modules under `lib/mock/` are pure
-  and safe to import from either environment.
-- **Deterministic mock data.** `MOCK_NOW` (17 Dec 2026, 09:45 IST) is fixed and the
-  candle generator is seeded, so server and client render identical markup. Replace
-  these modules with real server-side Sahi calls in Phases 3–4 instead of mutating
-  them in place.
+- **Data flow.** The root layout creates a deterministic initial market snapshot on
+  the server and passes it to the client `MarketDataProvider` context. On mount the
+  provider starts a simulated tick stream (every 3.5s in demo mode). Dashboard,
+  chart, order-ticket and position widgets subscribe through `useMarketData()` and
+  never import mock market data directly. Static demo records (orders, trades,
+  strategies, team) remain in `lib/mock/` and are passed as serializable props.
+- **Provider architecture.** `MarketDataProvider` in `types/market.ts` is the single
+  contract consumed by the UI. `lib/market-data/market-provider.ts` currently returns
+  the demo implementation; future Sahi REST and WebSocket providers will implement
+  the same interface and be selected in `createMarketDataProvider()` without UI
+  changes. No broker credentials or network calls belong in the demo provider.
+- **Demo mode indicator.** `lib/config/trading-mode.ts` controls demo/live labels
+  (`NEXT_PUBLIC_TRADING_MODE`, default `demo`). The topbar badge and global banner
+  clearly label the workspace as **DEMO MODE**; simulated prices, volumes and
+  candles are never presented as real market data.
+- **Deterministic initial data.** `MOCK_NOW` (17 Dec 2026, 09:45 IST) is fixed and
+  the candle generator is seeded, so server and client render identical initial
+  markup before live demo ticks begin. A Sahi provider can return the same normalized
+  `MarketQuote`, `Candle` and `MarketSnapshot` shapes later.
 - **Formatting lives in `lib/format.ts`.** Currency is INR, dates use an explicit
   `Asia/Kolkata` timezone to avoid hydration mismatches, and all storage values are
   in rupees (never paise). The eventual Sahi normalization layer must convert units

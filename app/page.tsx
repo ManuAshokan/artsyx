@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Briefcase, CandlestickChart, CircleDollarSign, TrendingUp } from "lucide-react";
+import { CandlestickChart } from "lucide-react";
 import { AccountSummary } from "@/components/dashboard/account-summary";
+import { DashboardStats } from "@/components/dashboard/dashboard-stats";
 import { RecentOrders } from "@/components/dashboard/recent-orders";
 import { SignalsFeed } from "@/components/dashboard/signals-feed";
-import { StatCard } from "@/components/dashboard/stat-card";
 import { StrategyStatusList } from "@/components/dashboard/strategy-status-list";
 import { InstrumentSpotlight } from "@/components/market/instrument-spotlight";
 import { MarketOverview } from "@/components/market/market-overview";
@@ -19,19 +19,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
-import { formatCurrency, formatDate, formatSignedCurrency } from "@/lib/format";
-import { getAccountSummary } from "@/lib/mock/account";
-import { MOCK_NOW } from "@/lib/mock/market";
-import { cn } from "@/lib/utils";
+import { formatDate } from "@/lib/format";
+import { MOCK_NOW } from "@/lib/market-data/mock-data";
 
 export const metadata: Metadata = {
   title: "Dashboard",
 };
 
 export default function DashboardPage() {
-  const account = getAccountSummary();
-  const dayPnlPercent = (account.dayPnl / account.totalEquity) * 100;
-
   return (
     <div className="space-y-6">
       <PageHeader
@@ -52,47 +47,7 @@ export default function DashboardPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          label="Total equity"
-          value={formatCurrency(account.totalEquity)}
-          hint="Paper capital · virtual funds"
-          icon={CircleDollarSign}
-        />
-        <StatCard
-          label="Today's P&L"
-          value={formatSignedCurrency(account.dayPnl)}
-          hint={
-            <span>
-              <span
-                className={cn(
-                  "font-medium",
-                  dayPnlPercent >= 0 ? "text-up" : "text-down",
-                )}
-              >
-                {dayPnlPercent >= 0 ? "+" : "−"}
-                {Math.abs(dayPnlPercent).toFixed(2)}%
-              </span>{" "}
-              of equity
-            </span>
-          }
-          icon={TrendingUp}
-          tone={account.dayPnl >= 0 ? "up" : "down"}
-        />
-        <StatCard
-          label="Available cash"
-          value={formatCurrency(account.availableCash)}
-          hint={`${account.marginUtilisation.toFixed(1)}% margin utilised`}
-          icon={Briefcase}
-        />
-        <StatCard
-          label="Open positions"
-          value={String(account.openPositions)}
-          hint={`Unrealised ${formatSignedCurrency(account.unrealisedPnl)}`}
-          icon={Briefcase}
-          tone="accent"
-        />
-      </div>
+      <DashboardStats />
 
       <section aria-labelledby="market-overview-heading" className="space-y-3">
         <div className="flex items-center justify-between gap-3">

@@ -1,13 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Sparkline } from "@/components/market/sparkline";
+import { useMarketData } from "@/components/providers/market-data-provider";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { formatPrice, formatSignedPercent, formatVolume } from "@/lib/format";
-import { getChange, getSparkline, getWatchlist } from "@/lib/mock/market";
 import { cn } from "@/lib/utils";
 
 export function WatchlistTable() {
-  const rows = getWatchlist();
+  const { watchlist, getSparkline } = useMarketData();
 
   return (
     <Table className="min-w-[600px]">
@@ -24,8 +26,8 @@ export function WatchlistTable() {
         </TR>
       </THead>
       <TBody>
-        {rows.map((instrument) => {
-          const { change, changePercent, direction } = getChange(instrument);
+        {watchlist.map((instrument) => {
+          const { change, changePercent, direction } = instrument;
           const positive = direction === "up";
           const href = `/charts?symbol=${encodeURIComponent(instrument.symbol)}`;
 

@@ -12,6 +12,15 @@ This repository currently implements **Phases 1–2** of the
 Everything on screen is demo data. There is no broker connection, database, API
 route or order execution yet. Phase 3 is secure server-side Sahi authentication.
 
+## Demo mode
+
+The dashboard runs in **DEMO MODE** by default. A centralized provider
+(`lib/market-data/`) streams simulated LTP/volume updates every 3.5 seconds and
+serves historical OHLC candles to the dashboard, charts, order ticket and position
+views. The UI consumes the `MarketDataProvider` contract in `types/market.ts`, so
+future Sahi REST/WebSocket providers can replace the demo source without changing
+dashboard components. No broker credentials or real orders are used.
+
 ## Getting started
 
 ```bash

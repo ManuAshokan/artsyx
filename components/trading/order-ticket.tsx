@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Info, Lock } from "lucide-react";
+import { useMarketData } from "@/components/providers/market-data-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,11 +15,8 @@ import {
 import { Input, Label } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { formatPrice } from "@/lib/format";
-import { INSTRUMENTS, getInstrumentById } from "@/lib/mock/market";
 import type { OrderType, Side } from "@/types/trading";
 import { cn } from "@/lib/utils";
-
-const EQUITY_INSTRUMENTS = INSTRUMENTS.filter((item) => item.kind === "equity");
 
 const ORDER_TYPES: { value: OrderType; label: string }[] = [
   { value: "MARKET", label: "Market" },
@@ -27,6 +25,7 @@ const ORDER_TYPES: { value: OrderType; label: string }[] = [
 ];
 
 export function OrderTicket({ mode }: { mode: "PAPER" | "LIVE" }) {
+  const { instruments, getQuote } = useMarketData();
   const isLive = mode === "LIVE";
   const [symbolId, setSymbolId] = useState(12027);
   const [side, setSide] = useState<Side>("BUY");
@@ -36,7 +35,9 @@ export function OrderTicket({ mode }: { mode: "PAPER" | "LIVE" }) {
   const [product, setProduct] = useState<"MIS" | "CNC">("MIS");
   const [notice, setNotice] = useState<string | null>(null);
 
-  const instrument = getInstrumentById(symbolId) ?? INSTRUMENTS[0];
+  const equityInstruments = instruments.filter((item) => item.kind === "equity");
+  const instrument = getQuote(symbolId) ?? equityInstruments[0] ?? instruments[0];
+  if (!instrument) return null;
   const quantity = Number(qty) || 0;
   const effectivePrice =
     orderType === "MARKET" ? instrument.ltp : Number(price) || instrument.ltp;
@@ -80,7 +81,7 @@ export function OrderTicket({ mode }: { mode: "PAPER" | "LIVE" }) {
                 setNotice(null);
               }}
             >
-              {EQUITY_INSTRUMENTS.map((item) => (
+              {equityInstruments.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.symbol} · {item.name}
                 </option>

@@ -25,7 +25,7 @@ import { Input, Label } from "@/components/ui/input";
 import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { formatAgo } from "@/lib/format";
-import { MOCK_NOW } from "@/lib/mock/market";
+import { MOCK_NOW } from "@/lib/market-data/mock-data";
 import {
   PERMISSIONS,
   ROLE_SUMMARIES,

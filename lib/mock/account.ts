@@ -1,5 +1,6 @@
 import type { Order, Position, Trade } from "@/types/trading";
-import { MOCK_NOW, getInstrumentBySymbol } from "./market";
+import type { MarketQuote } from "@/types/market";
+import { MOCK_NOW, getInstrumentBySymbol } from "@/lib/market-data/mock-data";
 
 export const PAPER_ACCOUNT = {
   startingCapital: 1_000_000,
@@ -256,8 +257,21 @@ export function getPositionMetrics(position: Position) {
   return { invested, current, pnl, pnlPercent };
 }
 
-export function getPositionsSummary() {
-  return POSITIONS.reduce(
+/** Mark stored paper positions to the latest quotes from the market provider. */
+export function applyMarketQuotes(
+  positions: readonly Position[],
+  quotes: readonly MarketQuote[],
+): Position[] {
+  if (quotes.length === 0) return [...positions];
+  const ltpBySymbol = new Map(quotes.map((quote) => [quote.symbol, quote.ltp]));
+  return positions.map((position) => {
+    const ltp = ltpBySymbol.get(position.symbol);
+    return ltp === undefined ? { ...position } : { ...position, ltp };
+  });
+}
+
+export function getPositionsSummary(positions: readonly Position[] = POSITIONS) {
+  return positions.reduce(
     (acc, position) => {
       const metrics = getPositionMetrics(position);
       acc.invested += metrics.invested;
@@ -273,8 +287,11 @@ export function getRealisedPnl() {
   return TRADES.reduce((sum, trade) => sum + (trade.pnl ?? 0), 0);
 }
 
-export function getAccountSummary() {
-  const positions = getPositionsSummary();
+export function getAccountSummary(quotes?: readonly MarketQuote[]) {
+  const livePositions = quotes?.length
+    ? applyMarketQuotes(POSITIONS, quotes)
+    : POSITIONS;
+  const positions = getPositionsSummary(livePositions);
   const unrealisedPnl = positions.pnl;
   const realisedPnl = getRealisedPnl();
   const totalEquity = PAPER_ACCOUNT.availableCash + PAPER_ACCOUNT.usedMargin;
@@ -289,7 +306,7 @@ export function getAccountSummary() {
     dayPnl: unrealisedPnl + realisedPnl,
     investedValue: positions.invested,
     currentValue: positions.current,
-    openPositions: POSITIONS.length,
+    openPositions: livePositions.length,
   };
 }
 

@@ -1,16 +1,18 @@
+"use client";
+
 import Link from "next/link";
 import { Sparkline } from "@/components/market/sparkline";
+import { useMarketData } from "@/components/providers/market-data-provider";
 import { formatPrice, formatSignedPercent } from "@/lib/format";
-import { getChange, getMarketIndices, getSparkline } from "@/lib/mock/market";
 import { cn } from "@/lib/utils";
 
 export function MarketOverview() {
-  const indices = getMarketIndices();
+  const { indices, getSparkline } = useMarketData();
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {indices.map((instrument) => {
-        const { change, changePercent, direction } = getChange(instrument);
+        const { change, changePercent, direction } = instrument;
         const positive = direction === "up";
 
         return (

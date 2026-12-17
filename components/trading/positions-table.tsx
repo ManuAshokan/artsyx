@@ -1,3 +1,6 @@
+"use client";
+
+import { useMarketData } from "@/components/providers/market-data-provider";
 import { Badge } from "@/components/ui/badge";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import {
@@ -5,11 +8,18 @@ import {
   formatSignedCurrency,
   formatSignedPercent,
 } from "@/lib/format";
-import { getInstrumentName, getPositionMetrics } from "@/lib/mock/account";
+import {
+  applyMarketQuotes,
+  getInstrumentName,
+  getPositionMetrics,
+} from "@/lib/mock/account";
 import type { Position } from "@/types/trading";
 import { cn } from "@/lib/utils";
 
 export function PositionsTable({ positions }: { positions: Position[] }) {
+  const { quotes } = useMarketData();
+  const livePositions = applyMarketQuotes(positions, quotes);
+
   return (
     <Table className="min-w-[820px]">
       <THead>
@@ -26,7 +36,7 @@ export function PositionsTable({ positions }: { positions: Position[] }) {
         </TR>
       </THead>
       <TBody>
-        {positions.map((position) => {
+        {livePositions.map((position) => {
           const metrics = getPositionMetrics(position);
           const positive = metrics.pnl >= 0;
           return (

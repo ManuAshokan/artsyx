@@ -17,6 +17,14 @@ const TIME_FMT = new Intl.DateTimeFormat("en-IN", {
   hour12: false,
 });
 
+const TIME_SECONDS_FMT = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+});
+
 const DATE_FMT = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
   day: "2-digit",
@@ -69,6 +77,10 @@ export function formatVolume(value: number) {
 
 export function formatTime(unixSeconds: number) {
   return TIME_FMT.format(new Date(unixSeconds * 1000));
+}
+
+export function formatTimeSeconds(unixSeconds: number) {
+  return TIME_SECONDS_FMT.format(new Date(unixSeconds * 1000));
 }
 
 export function formatDate(unixSeconds: number) {
