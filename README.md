@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Artsyx — Trading Desk
 
-## Getting Started
+Team-based trading application built with Next.js 16 (App Router), TypeScript,
+Tailwind CSS 4 and shadcn-style UI primitives.
 
-First, run the development server:
+This repository currently implements **Phases 1–2** of the
+[integration plan](public/docs/trading-platform-integration-plan.md):
+
+1. Next.js setup and project structure — **done**
+2. Trading dashboard UI from scratch — **done** (simulated placeholder data)
+
+Everything on screen is demo data. There is no broker connection, database, API
+route or order execution yet. Phase 3 is secure server-side Sahi authentication.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm build   # production build
+pnpm start   # serve the production build
+pnpm lint    # eslint
+```
 
-## Learn More
+## Screens
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Screen |
+| --- | --- |
+| `/` | Dashboard — market overview, watchlist, featured instrument, paper account, recent orders, signals, strategy status |
+| `/charts` | Charts — instrument/timeframe selectors and a simulated candlestick + volume preview |
+| `/strategies` | Strategies — configuration cards, signals, execution logs |
+| `/trading/paper` | Paper Trading — simulated order ticket and paper positions |
+| `/trading/live` | Live Trading — locked workspace and live readiness checklist |
+| `/trading/orders` | Orders — filterable, searchable order book (paper/live/status) |
+| `/trading/positions` | Positions — valuation and P&L per open position |
+| `/trading/history` | Trade History — filterable executions and realised P&L |
+| `/team` | Team & Settings — members, roles & permissions, broker connection, settings |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See [docs/project-structure.md](docs/project-structure.md) for the folder layout,
+conventions and where later phases (Sahi client, charts, WebSocket worker,
+PostgreSQL, strategy engine, trading) fit in.
 
-## Deploy on Vercel
+## Documentation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Integration plan](public/docs/trading-platform-integration-plan.md) — architecture, phases and decisions to confirm
+- [Project structure](docs/project-structure.md)
