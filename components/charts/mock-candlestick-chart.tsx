@@ -11,6 +11,8 @@ const PRICE_TOP = 10;
 const PRICE_BOTTOM = 262;
 const VOL_TOP = 284;
 const VOL_BOTTOM = 350;
+// Hide grid price labels that would collide with the last-price badge.
+const LABEL_COLLISION_GAP = 24;
 
 export function MockCandlestickChart({
   candles,
@@ -37,10 +39,11 @@ export function MockCandlestickChart({
 
   const levels = Array.from({ length: 5 }, (_, index) => {
     const ratio = index / 4;
+    const y = PRICE_TOP + ratio * (PRICE_BOTTOM - PRICE_TOP);
     return {
       price: max - ratio * range,
-      y: PRICE_TOP + ratio * (PRICE_BOTTOM - PRICE_TOP),
-      topPercent: ((PRICE_TOP + ratio * (PRICE_BOTTOM - PRICE_TOP)) / VIEW_H) * 100,
+      y,
+      topPercent: (y / VIEW_H) * 100,
     };
   });
 
@@ -48,19 +51,24 @@ export function MockCandlestickChart({
   const lastY = yPrice(last.close);
   const lastUp = last.close >= last.open;
 
-  const labelIndexes = [0, Math.floor((candles.length - 1) / 3), Math.floor(((candles.length - 1) * 2) / 3), candles.length - 1];
+  const labelIndexes = [
+    0,
+    Math.floor((candles.length - 1) / 3),
+    Math.floor(((candles.length - 1) * 2) / 3),
+    candles.length - 1,
+  ];
   const timeLabel = (time: number) =>
     timeframe === "1d" ? formatDate(time).replace(/\s\d{4}$/, "") : formatTime(time);
 
   return (
-    <div className="w-full">
-      <div className="relative">
+    <div className="flex w-full items-start gap-1">
+      <div className="min-w-0 flex-1">
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           preserveAspectRatio="none"
           className="h-[280px] w-full sm:h-[380px]"
           role="img"
-          aria-label={`Simulated candlestick preview with ${candles.length} candles`}
+          aria-label={`Simulated candlestick preview with ${candles.length} candles. Last close ₹${formatPrice(last.close)}.`}
         >
           {levels.map((level) => (
             <line
@@ -133,18 +141,33 @@ export function MockCandlestickChart({
           })}
         </svg>
 
-        {levels.map((level) => (
-          <span
-            key={`label-${level.y}`}
-            className="pointer-events-none absolute right-1 -translate-y-1/2 rounded bg-surface/80 px-1 font-mono text-[10px] tabular-nums text-muted"
-            style={{ top: `${level.topPercent}%` }}
-          >
-            {formatPrice(level.price)}
-          </span>
-        ))}
+        <div className="mt-1 flex items-center justify-between text-[10px] tabular-nums text-muted">
+          {labelIndexes.map((index, position) => (
+            <span key={`${index}-${position}`}>
+              {timeLabel(candles[Math.min(index, candles.length - 1)].time)}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div
+        className="relative h-[280px] w-14 shrink-0 sm:h-[380px] sm:w-16"
+        aria-hidden
+      >
+        {levels
+          .filter((level) => Math.abs(level.y - lastY) > LABEL_COLLISION_GAP)
+          .map((level) => (
+            <span
+              key={`label-${level.y}`}
+              className="absolute right-0 -translate-y-1/2 rounded px-1 font-mono text-[10px] leading-4 tabular-nums text-muted"
+              style={{ top: `${level.topPercent}%` }}
+            >
+              {formatPrice(level.price)}
+            </span>
+          ))}
 
         <span
-          className="pointer-events-none absolute right-1 -translate-y-1/2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-black"
+          className="absolute right-0 -translate-y-1/2 rounded px-1 py-0.5 font-mono text-[10px] font-semibold leading-4 tabular-nums text-black"
           style={{
             top: `${(lastY / VIEW_H) * 100}%`,
             backgroundColor: lastUp ? UP : DOWN,
@@ -152,14 +175,6 @@ export function MockCandlestickChart({
         >
           {formatPrice(last.close)}
         </span>
-      </div>
-
-      <div className="mt-1 flex items-center justify-between pr-14 text-[10px] tabular-nums text-muted">
-        {labelIndexes.map((index, position) => (
-          <span key={`${index}-${position}`}>
-            {timeLabel(candles[Math.min(index, candles.length - 1)].time)}
-          </span>
-        ))}
       </div>
     </div>
   );

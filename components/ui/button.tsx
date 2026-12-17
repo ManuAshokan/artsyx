@@ -12,10 +12,10 @@ const VARIANTS = {
 } as const;
 
 const SIZES = {
-  sm: "h-8 gap-1.5 px-2.5 text-xs",
-  md: "h-9 gap-2 px-3.5 text-sm",
-  lg: "h-10 gap-2 px-4 text-sm",
-  icon: "h-9 w-9 p-0",
+  sm: "h-9 gap-1.5 px-2.5 text-xs sm:h-8",
+  md: "h-10 gap-2 px-3.5 text-sm sm:h-9",
+  lg: "h-11 gap-2 px-4 text-sm sm:h-10",
+  icon: "h-10 w-10 p-0 sm:h-9 sm:w-9",
 } as const;
 
 export type ButtonVariant = keyof typeof VARIANTS;

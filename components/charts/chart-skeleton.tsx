@@ -17,7 +17,7 @@ export function ChartSkeleton() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardContent className="space-y-4">
             <div className="flex items-start justify-between gap-3">

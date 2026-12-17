@@ -72,7 +72,7 @@ export function WatchlistTable() {
                 <Link
                   href={href}
                   aria-label={`Open ${instrument.symbol} chart`}
-                  className="inline-flex rounded-md p-1 text-muted transition-colors hover:bg-white/[0.05] hover:text-indigo-300"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-white/[0.05] hover:text-indigo-300 sm:h-auto sm:w-auto sm:p-1"
                 >
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </Link>

@@ -8,7 +8,7 @@ export default function Loading() {
         <Skeleton className="h-7 w-56" />
         <Skeleton className="h-4 w-80 max-w-full" />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
           <div
             key={index}
@@ -20,7 +20,7 @@ export default function Loading() {
           </div>
         ))}
       </div>
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="space-y-4 rounded-xl border border-border bg-surface/90 p-5 xl:col-span-2">
           <Skeleton className="h-4 w-32" />
           {Array.from({ length: 6 }).map((_, index) => (

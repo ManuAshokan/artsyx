@@ -84,7 +84,8 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
           />
           <Select
             aria-label="Filter orders by status"
-            className="h-8 w-36 text-xs"
+            wrapperClassName="w-full sm:w-36"
+            className="h-10 text-base sm:h-8 sm:text-xs"
             value={status}
             onChange={(event) => setStatus(event.target.value as StatusFilter)}
           >
@@ -96,15 +97,15 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
               </option>
             ))}
           </Select>
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted sm:left-2.5"
               aria-hidden
             />
             <Input
               aria-label="Search orders by symbol or ID"
               placeholder="Symbol or order ID"
-              className="h-8 w-44 pl-8 text-xs"
+              className="h-10 w-full pl-9 text-base sm:h-8 sm:w-44 sm:pl-8 sm:text-xs"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />

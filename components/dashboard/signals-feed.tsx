@@ -24,7 +24,7 @@ export function SignalsFeed() {
         </div>
         <Link
           href="/strategies"
-          className="text-xs font-medium text-indigo-300 transition-colors hover:text-indigo-200"
+          className="-my-2 inline-flex items-center py-2 text-xs font-medium text-indigo-300 transition-colors hover:text-indigo-200"
         >
           View all →
         </Link>

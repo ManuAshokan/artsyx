@@ -42,13 +42,13 @@ export default function PaperTradingPage() {
         }
       />
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <div className="xl:col-span-1">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="min-w-0 xl:col-span-1">
           <OrderTicket mode="PAPER" />
         </div>
 
-        <div className="space-y-4 xl:col-span-2">
-          <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+        <div className="min-w-0 space-y-4 xl:col-span-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4">
             <StatCard
               label="Paper equity"
               value={formatCurrency(account.totalEquity)}

@@ -88,7 +88,7 @@ export function OrderTicket({ mode }: { mode: "PAPER" | "LIVE" }) {
             </Select>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 min-[430px]:grid-cols-2">
             <div>
               <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-muted">
                 Side
@@ -106,7 +106,7 @@ export function OrderTicket({ mode }: { mode: "PAPER" | "LIVE" }) {
                     setNotice(null);
                   }}
                   className={cn(
-                    "rounded-md py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60",
+                    "inline-flex min-h-10 items-center justify-center rounded-md py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 sm:min-h-0",
                     side === "BUY"
                       ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-inset ring-emerald-400/30"
                       : "text-muted hover:text-zinc-200",
@@ -122,7 +122,7 @@ export function OrderTicket({ mode }: { mode: "PAPER" | "LIVE" }) {
                     setNotice(null);
                   }}
                   className={cn(
-                    "rounded-md py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60",
+                    "inline-flex min-h-10 items-center justify-center rounded-md py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 sm:min-h-0",
                     side === "SELL"
                       ? "bg-rose-500/20 text-rose-300 ring-1 ring-inset ring-rose-400/30"
                       : "text-muted hover:text-zinc-200",
@@ -164,7 +164,7 @@ export function OrderTicket({ mode }: { mode: "PAPER" | "LIVE" }) {
                     setNotice(null);
                   }}
                   className={cn(
-                    "flex-1 rounded-md px-2 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60",
+                    "inline-flex min-h-10 flex-1 items-center justify-center rounded-md px-2 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 sm:min-h-0",
                     orderType === type.value
                       ? "bg-indigo-500/20 text-indigo-200 ring-1 ring-inset ring-indigo-400/30"
                       : "text-muted hover:text-zinc-200",

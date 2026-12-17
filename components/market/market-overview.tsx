@@ -8,7 +8,7 @@ export function MarketOverview() {
   const indices = getMarketIndices();
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {indices.map((instrument) => {
         const { change, changePercent, direction } = getChange(instrument);
         const positive = direction === "up";

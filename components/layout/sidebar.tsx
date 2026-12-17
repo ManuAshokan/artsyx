@@ -25,6 +25,7 @@ export function Sidebar({
         />
       ) : null}
       <aside
+        id="primary-sidebar"
         aria-label="Primary navigation"
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-surface transition-transform duration-200 lg:translate-x-0",
@@ -48,7 +49,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-white/[0.05] hover:text-zinc-100 lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-white/[0.05] hover:text-zinc-100 lg:hidden"
             aria-label="Close navigation"
           >
             <X className="h-4 w-4" aria-hidden />
@@ -72,7 +73,7 @@ export function Sidebar({
                         onClick={onClose}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors",
+                          "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors lg:py-2",
                           active
                             ? "bg-indigo-500/10 text-indigo-200 ring-1 ring-inset ring-indigo-400/20"
                             : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100",

@@ -52,7 +52,7 @@ export default function DashboardPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Total equity"
           value={formatCurrency(account.totalEquity)}
@@ -109,8 +109,8 @@ export default function DashboardPage() {
         <MarketOverview />
       </section>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <div className="space-y-4 xl:col-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="min-w-0 space-y-4 xl:col-span-2">
           <Card>
             <CardHeader>
               <div>
@@ -119,7 +119,7 @@ export default function DashboardPage() {
               </div>
               <Link
                 href="/charts"
-                className="text-xs font-medium text-indigo-300 transition-colors hover:text-indigo-200"
+                className="-my-2 inline-flex items-center py-2 text-xs font-medium text-indigo-300 transition-colors hover:text-indigo-200"
               >
                 Open charts →
               </Link>
@@ -133,7 +133,7 @@ export default function DashboardPage() {
           <SignalsFeed />
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <InstrumentSpotlight />
           <AccountSummary />
           <StrategyStatusList />

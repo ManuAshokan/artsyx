@@ -109,7 +109,7 @@ export function StrategiesBoard() {
             />
           </Card>
         ) : (
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {filtered.map((strategy) => {
               const meta = STRATEGY_STATUS_META[strategy.status];
               const pnl = strategy.pnlToday;
@@ -192,7 +192,7 @@ export function StrategiesBoard() {
                       </div>
                     ) : null}
 
-                    <div className="grid gap-3 rounded-lg border border-border/70 bg-surface-2/40 p-3 text-[11px] sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3 rounded-lg border border-border/70 bg-surface-2/40 p-3 text-[11px] sm:grid-cols-2">
                       <Rule label="Entry" value={strategy.entryRule} />
                       <Rule label="Exit" value={strategy.exitRule} />
                       <Rule label="Stop-loss" value={strategy.stopLoss} />

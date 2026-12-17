@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function Table({ className, ...props }: TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="relative w-full max-w-full overflow-x-auto overscroll-x-contain">
       <table
         className={cn("w-full min-w-[640px] border-collapse text-left text-sm", className)}
         {...props}

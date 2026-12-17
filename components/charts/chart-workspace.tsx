@@ -107,7 +107,7 @@ export function ChartWorkspace() {
   return (
     <div className="space-y-5">
       <Card>
-        <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-end sm:justify-between sm:p-5">
+        <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:p-5">
           <div className="w-full sm:max-w-xs">
             <Label htmlFor="instrument-select">Instrument</Label>
             <Select
@@ -142,8 +142,8 @@ export function ChartWorkspace() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <Card className="min-w-0 xl:col-span-2">
           <CardHeader>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
@@ -164,22 +164,24 @@ export function ChartWorkspace() {
             </div>
           </CardHeader>
           <CardContent className="pt-3 sm:pt-4">
-            <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] tabular-nums text-muted">
+            <div className="mb-2 flex flex-col gap-1.5 text-[11px] tabular-nums text-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1">
               <span className="font-medium text-amber-300/90">
                 {timeframeLabel} · 96 candles · simulated
               </span>
-              <span>
-                O <span className="text-zinc-200">{formatPrice(lastCandle.open)}</span>
-              </span>
-              <span>
-                H <span className="text-zinc-200">{formatPrice(lastCandle.high)}</span>
-              </span>
-              <span>
-                L <span className="text-zinc-200">{formatPrice(lastCandle.low)}</span>
-              </span>
-              <span>
-                C <span className="text-zinc-200">{formatPrice(lastCandle.close)}</span>
-              </span>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:flex sm:flex-wrap sm:items-center sm:gap-x-4">
+                <span>
+                  O <span className="text-zinc-200">{formatPrice(lastCandle.open)}</span>
+                </span>
+                <span>
+                  H <span className="text-zinc-200">{formatPrice(lastCandle.high)}</span>
+                </span>
+                <span>
+                  L <span className="text-zinc-200">{formatPrice(lastCandle.low)}</span>
+                </span>
+                <span>
+                  C <span className="text-zinc-200">{formatPrice(lastCandle.close)}</span>
+                </span>
+              </div>
             </div>
             <MockCandlestickChart candles={candles} timeframe={timeframe} />
           </CardContent>
@@ -192,7 +194,7 @@ export function ChartWorkspace() {
           </CardFooter>
         </Card>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2.5">

@@ -5,7 +5,13 @@ import { Menu } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { getPageTitle } from "@/lib/constants";
 
-export function Topbar({ onMenu }: { onMenu: () => void }) {
+export function Topbar({
+  onMenu,
+  menuOpen = false,
+}: {
+  onMenu: () => void;
+  menuOpen?: boolean;
+}) {
   const pathname = usePathname();
 
   return (
@@ -15,7 +21,9 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
           type="button"
           onClick={onMenu}
           aria-label="Open navigation"
-          className="rounded-lg border border-border p-2 text-zinc-300 transition-colors hover:bg-surface-2 lg:hidden"
+          aria-expanded={menuOpen}
+          aria-controls="primary-sidebar"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border text-zinc-300 transition-colors hover:bg-surface-2 lg:hidden"
         >
           <Menu className="h-4 w-4" aria-hidden />
         </button>

@@ -23,8 +23,8 @@ export function TradingSubnav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Trading sections" className="-mx-1 overflow-x-auto pb-1">
-      <div className="flex min-w-max items-center gap-1 px-1">
+    <nav aria-label="Trading sections" className="min-w-0">
+      <div className="grid grid-cols-2 gap-1 min-[520px]:grid-cols-3 sm:flex sm:flex-wrap sm:items-center">
         {TABS.map((tab) => {
           const active = pathname === tab.href;
           const Icon = tab.icon;
@@ -34,13 +34,13 @@ export function TradingSubnav() {
               href={tab.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                "flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors sm:min-h-0 sm:justify-start sm:px-3 sm:py-1.5",
                 active
                   ? "bg-surface-2 text-zinc-100 ring-1 ring-inset ring-border"
                   : "text-muted hover:bg-white/[0.04] hover:text-zinc-200",
               )}
             >
-              <Icon className="h-3.5 w-3.5" aria-hidden />
+              <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
               {tab.label}
             </Link>
           );

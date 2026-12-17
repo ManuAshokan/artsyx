@@ -83,7 +83,7 @@ function MembersTab() {
         </Button>
       </CardHeader>
       <CardContent className="p-0 pt-3 sm:p-0 sm:pt-3">
-        <Table className="min-w-[720px]">
+        <Table className="min-w-[560px]">
           <THead>
             <TR className="hover:bg-transparent">
               <TH>Member</TH>
@@ -140,7 +140,7 @@ function MembersTab() {
 function RolesTab() {
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {ROLE_SUMMARIES.map((summary) => (
           <Card key={summary.role} className="p-4 sm:p-5">
             <div className="flex items-center justify-between">
@@ -166,7 +166,7 @@ function RolesTab() {
           </div>
         </CardHeader>
         <CardContent className="p-0 pt-3 sm:p-0 sm:pt-3">
-          <Table className="min-w-[560px]">
+          <Table className="min-w-[460px]">
             <THead>
               <TR className="hover:bg-transparent">
                 <TH>Permission</TH>
@@ -219,7 +219,7 @@ function BrokerTab() {
         </p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2.5">
@@ -343,7 +343,7 @@ function SettingsTab() {
   ];
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2.5">
@@ -357,7 +357,7 @@ function SettingsTab() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4 pt-4">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {fields.map((field) => (
               <div key={field.id}>
                 <Label htmlFor={field.id}>{field.label}</Label>
